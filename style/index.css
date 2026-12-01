@@ -401,6 +401,10 @@ transform: translateY(-15px);
     display: none;
 }
 
+.scroll-controls{
+    display: none;
+}
+
 .carousel-item img{
     aspect-ratio: 2 / 3;
     height: auto;
@@ -636,13 +640,55 @@ transform: translateY(-15px);
         margin-bottom: 1.5rem;
     }
 
+    .scroll-controls{
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        margin-bottom: 0.65rem;
+    }
+
+    .scroll-arrow{
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        background: var(--secondary-color);
+        color: var(--text-light);
+        font-size: 1.25rem;
+        cursor: pointer;
+    }
+
+    .scroll-arrow:hover,
+    .scroll-arrow:focus-visible{
+        background: var(--primary-color);
+        border-color: var(--primary-color);
+    }
+
     .movie-grid{
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
         gap: 0.85rem;
+        margin-right: -1.25rem;
+        margin-left: -1.25rem;
+        padding: 0 1.25rem 1rem;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .movie-grid::-webkit-scrollbar{
+        display: none;
     }
 
     .movie-card{
+        flex: 0 0 82%;
+        max-width: 300px;
         border-radius: 9px;
+        scroll-snap-align: start;
     }
 
     .movie-info{
@@ -688,7 +734,9 @@ transform: translateY(-15px);
         margin-top: 1.25rem;
         margin-right: -1.25rem;
         padding-right: 1.25rem;
+        scroll-snap-type: x mandatory;
         scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
     }
 
     .carousel::-webkit-scrollbar{
@@ -720,12 +768,4 @@ transform: translateY(-15px);
         font-size: 1.4rem;
     }
 
-    .movie-grid{
-        grid-template-columns: 1fr;
-    }
-
-    .movie-card{
-        width: min(100%, 300px);
-        margin-inline: auto;
-    }
 }

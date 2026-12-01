@@ -46,7 +46,11 @@
       <section class="featured-section" id="featured ">
     <h2 class="section-title">Featured Movie</h2>
   <p class="section-substitle"><i class="fa-brands fa-galactic-republic"></i>TRENDING MOVIES</p>
-            <div class="movie-grid">
+    <div class="scroll-controls" role="group" aria-label="Featured movie scrolling controls">
+      <button class="scroll-arrow" type="button" data-scroll-target="featured-movies-track" data-scroll-direction="-1" aria-label="Scroll featured movies left">&larr;</button>
+      <button class="scroll-arrow" type="button" data-scroll-target="featured-movies-track" data-scroll-direction="1" aria-label="Scroll featured movies right">&rarr;</button>
+    </div>
+              <div class="movie-grid" id="featured-movies-track">
    <div class="movie-card">
     <div class="movie-poster">
     <img src="asset/Ghost patrol.jpg" alt="">
@@ -134,7 +138,11 @@
     Coming Soon
    </h2> 
    <p class="section-subtitle">🎬PREMIERING SOON</p>
-   <div class="carousel">
+   <div class="scroll-controls" role="group" aria-label="Coming soon scrolling controls">
+    <button class="scroll-arrow" type="button" data-scroll-target="coming-soon-track" data-scroll-direction="-1" aria-label="Scroll coming soon movies left">&larr;</button>
+    <button class="scroll-arrow" type="button" data-scroll-target="coming-soon-track" data-scroll-direction="1" aria-label="Scroll coming soon movies right">&rarr;</button>
+   </div>
+   <div class="carousel" id="coming-soon-track">
     <div class="carousel-item">
         <img src="asset/DIGGER.jpg" alt="Coming-Soon">
         <div class="carousel-info">

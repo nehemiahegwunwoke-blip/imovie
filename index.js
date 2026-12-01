@@ -17,6 +17,21 @@ nav.querySelectorAll('a').forEach(link => {
     });
 });
 
+document.querySelectorAll('.scroll-arrow').forEach(button => {
+    const scroller = document.getElementById(button.dataset.scrollTarget);
+    if (!scroller) {
+        throw new Error(`Scroll target not found: ${button.dataset.scrollTarget}`);
+    }
+
+    button.addEventListener('click', function () {
+        const direction = Number(this.dataset.scrollDirection);
+        scroller.scrollBy({
+            left: direction * scroller.clientWidth * 0.8,
+            behavior: 'smooth'
+        });
+    });
+});
+
 searchBox.addEventListener('input', function () {
     const query = this.value.toLowerCase();
     const movieCards = document.querySelectorAll('.movie-card, .carousel-item');
