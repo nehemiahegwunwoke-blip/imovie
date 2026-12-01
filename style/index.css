@@ -572,34 +572,36 @@ transform: translateY(-15px);
 
 @media (max-width: 480px){
     .hero{
-        flex-direction: column;
-        align-items: stretch;
+        flex-direction: row;
+        align-items: center;
         padding: 7rem 1.25rem 3rem;
-        gap: 1.5rem;
-        text-align: center;
+        gap: 0.75rem;
+        text-align: left;
     }
 
     .hero-section{
-        flex: none;
-        width: 100%;
-        text-align: center;
+        flex: 1 1 64%;
+        width: auto;
+        min-width: 0;
+        text-align: left;
     }
 
     .hero-section > h1{
-        font-size: clamp(1.25rem, 6vw, 1.75rem);
+        font-size: clamp(1.05rem, 4.7vw, 1.4rem);
         line-height: 1.1;
     }
 
     .hero-section > p{
-        font-size: 0.78rem;
+        font-size: 0.68rem;
         line-height: 1.45;
     }
 
     .hero-button,
     .hero-buttons{
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.55rem;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 0.3rem;
         width: 100%;
         max-width: none;
         margin: 0;
@@ -607,22 +609,25 @@ transform: translateY(-15px);
 
     .hero-button .btn,
     .hero-buttons .btn{
-        width: 100%;
-        padding: 0.7rem 0.4rem;
-        font-size: 0.72rem;
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 0.55rem 0.2rem;
+        font-size: 0.58rem;
     }
 
     .hero-image{
-        width: 100%;
-        max-width: 22rem;
-        flex: none;
+        width: 36%;
+        max-width: none;
+        flex: 0 0 36%;
         align-self: center;
+        order: -1;
     }
 
     .hero-image img{
         display: block;
         width: 100%;
-        max-height: 38svh;
+        height: auto;
+        max-height: 34svh;
         object-fit: contain;
     }
 
