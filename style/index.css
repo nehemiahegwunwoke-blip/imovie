@@ -698,6 +698,7 @@ transform: translateY(-15px);
     .carousel-item{
         flex: 0 0 76%;
         min-width: 0;
+        scroll-snap-align: start;
     }
 
     .carousel-info{
