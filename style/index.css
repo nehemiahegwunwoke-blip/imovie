@@ -103,19 +103,35 @@ header{
     height: 100vh ;
     background: black;
     display: flex;
-  
     align-items: center;
-    text-align: center;
+    justify-content: space-between;
+    gap: 2rem;
+    text-align: left;
     padding: 6rem 2rem;
 }
 
 .hero-section{
-min-width:700px ;
-z-index: 10;
+    flex: 1 1 58%;
+    min-width: 0;
+    z-index: 10;
+}
+
+.hero-image{
+    display: flex;
+    flex: 0 1 42%;
+    justify-content: center;
+    min-width: 0;
+}
+
+.hero-image img{
+    display: block;
+    width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
 }
 
 .hero-section > h1{
-    font-size: 4rem ;
+    font-size: clamp(2.5rem, 4vw, 4rem);
     margin-bottom: 1rem;
     font-weight: 800;
     line-height: 1.2;
@@ -134,9 +150,10 @@ z-index: 10;
 text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
 }
 
+.hero-button,
 .hero-buttons{
 display: flex;
-justify-content: center;
+justify-content: flex-start;
 gap: 1rem;
 flex-wrap: wrap;
 }
@@ -210,11 +227,17 @@ flex-wrap: wrap;
 }
 
 .movie-grid{
-    display: flex; 
-    grid-template-columns: repeat(auto-fit, minimax(150px, 1fr));
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-color) var(--secondary-color);
     gap: 1rem;
     margin-bottom: 4rem;
- 
+    padding-bottom: 1rem;
 }
 
 .movie-card{
@@ -226,8 +249,8 @@ flex-wrap: wrap;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     cursor: pointer;
     backdrop-filter: blur(10px);
-    flex-wrap: wrap;
-    flex:1;
+    flex: 0 0 clamp(240px, 26vw, 320px);
+    scroll-snap-align: start;
 }
 
 .movie-poster{
@@ -348,6 +371,9 @@ flex-wrap: wrap;
     overflow-x: auto;
     overscroll-behavior-inline: contain;
     scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-color) var(--secondary-color);
     padding-bottom: 1rem;
 }
 
@@ -367,7 +393,8 @@ flex-wrap: wrap;
         225, 255, 0.1);
         border: 1px solid rgba(255,
      225, 255, 0.2);
-   flex: 1;
+   flex: 0 0 clamp(190px, 22vw, 260px);
+   scroll-snap-align: start;
 }
 
 .carousel-item img{
@@ -402,7 +429,29 @@ transform: translateY(-15px);
 }
 
 .scroll-controls{
-    display: none;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+}
+
+.scroll-arrow{
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    background: var(--secondary-color);
+    color: var(--text-light);
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+
+.scroll-arrow:hover,
+.scroll-arrow:focus-visible{
+    background: var(--primary-color);
+    border-color: var(--primary-color);
 }
 
 .carousel-item img{
@@ -414,11 +463,6 @@ transform: translateY(-15px);
 @media (max-width: 992px){
     .hero-section > h1{
         font-size: 3.2rem;
-    }
-
-    .movie-grid{
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .carousel-item{
@@ -515,14 +559,13 @@ transform: translateY(-15px);
         height: auto;
         min-height: auto;
         flex-direction: row;
-        justify-content: center;
         text-align: left;
         gap: 1rem;
         padding: 7.5rem 5% 3.5rem;
     }
 
     .hero-section{
-        flex: 1 1 58%;
+        flex: 1 1 60%;
         width: auto;
         min-width: 0;
         max-width: none;
@@ -541,11 +584,25 @@ transform: translateY(-15px);
     .hero-buttons{
         display: flex;
         justify-content: flex-start;
+        flex-wrap: nowrap;
+        gap: 0.5rem;
+    }
+
+    .hero-button .btn,
+    .hero-buttons .btn{
+        display: flex;
+        flex: 1 1 0;
+        min-width: 0;
+        align-items: center;
+        justify-content: center;
+        padding: 0.7rem 0.4rem;
+        font-size: clamp(0.65rem, 1.7vw, 0.85rem);
+        text-align: center;
     }
 
     .hero-image{
         width: auto;
-        flex: 0 1 42%;
+        flex: 0 1 40%;
         max-width: none;
     }
 
@@ -573,14 +630,14 @@ transform: translateY(-15px);
 @media (max-width: 480px){
     .hero{
         flex-direction: row;
-        align-items: center;
+        align-items: stretch;
         padding: 7rem 1.25rem 3rem;
         gap: 0.75rem;
         text-align: left;
     }
 
     .hero-section{
-        flex: 1 1 64%;
+        flex: 1 1 62%;
         width: auto;
         min-width: 0;
         text-align: left;
@@ -600,7 +657,7 @@ transform: translateY(-15px);
     .hero-buttons{
         flex-direction: row;
         flex-wrap: nowrap;
-        align-items: center;
+        align-items: stretch;
         gap: 0.3rem;
         width: 100%;
         max-width: none;
@@ -616,11 +673,10 @@ transform: translateY(-15px);
     }
 
     .hero-image{
-        width: 36%;
+        width: 38%;
         max-width: none;
-        flex: 0 0 36%;
+        flex: 0 0 38%;
         align-self: center;
-        order: -1;
     }
 
     .hero-image img{
@@ -643,32 +699,6 @@ transform: translateY(-15px);
     .section-substitle{
         font-size: 0.85rem;
         margin-bottom: 1.5rem;
-    }
-
-    .scroll-controls{
-        display: flex;
-        justify-content: flex-end;
-        gap: 0.5rem;
-        margin-bottom: 0.65rem;
-    }
-
-    .scroll-arrow{
-        width: 40px;
-        height: 40px;
-        display: grid;
-        place-items: center;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        border-radius: 50%;
-        background: var(--secondary-color);
-        color: var(--text-light);
-        font-size: 1.25rem;
-        cursor: pointer;
-    }
-
-    .scroll-arrow:hover,
-    .scroll-arrow:focus-visible{
-        background: var(--primary-color);
-        border-color: var(--primary-color);
     }
 
     .movie-grid{
