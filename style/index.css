@@ -557,7 +557,7 @@ transform: translateY(-15px);
 
     .hero{
         height: auto;
-        min-height: 100svh;
+        min-height: 100px;
         position: relative;
         isolation: isolate;
         overflow: hidden;
